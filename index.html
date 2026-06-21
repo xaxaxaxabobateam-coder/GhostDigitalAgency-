@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ghost Digital — Агентство веб-разработки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0A0A0F;--dark:#111120;--card:#16162A;
+  --purple:#7B5CF0;--purple2:#9D7FF5;
+  --white:#F0F0FF;--muted:#8888AA;
+  --border:rgba(123,92,240,0.25);
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+#particles{position:fixed;inset:0;pointer-events:none;z-index:0}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1.1rem 5vw;background:rgba(10,10,15,0.85);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Orbitron',sans-serif;font-weight:900;font-size:1.2rem;letter-spacing:.1em;background:linear-gradient(135deg,var(--purple2),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--purple)!important;color:#fff!important;padding:.45rem 1.1rem;border-radius:8px;font-weight:600!important}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.burger span{width:24px;height:2px;background:var(--white);border-radius:2px;display:block}
+@media(max-width:768px){
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(10,10,15,.97);flex-direction:column;padding:1.5rem 5vw;gap:1.2rem;border-bottom:1px solid var(--border)}
+  .nav-links.open{display:flex}
+  .burger{display:flex}
+}
+.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 5vw 4rem}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(123,92,240,.2) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(1)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}}
+.hero-badge{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--purple2);border:1px solid var(--border);border-radius:100px;padding:.4rem 1.2rem;margin-bottom:1.8rem}
+.hero-title{font-family:'Orbitron',sans-serif;font-size:clamp(2.6rem,10vw,6.5rem);font-weight:900;line-height:1.05;letter-spacing:.04em;margin-bottom:1.4rem}
+.hero-title span{background:linear-gradient(135deg,#fff 30%,var(--purple2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;position:relative}
+.hero-title span::before,.hero-title span::after{content:attr(data-text);position:absolute;left:0;top:0;background:linear-gradient(135deg,#fff 30%,var(--purple2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title span::before{animation:glitch1 4s infinite;clip-path:polygon(0 0,100% 0,100% 35%,0 35%)}
+.hero-title span::after{animation:glitch2 4s infinite;clip-path:polygon(0 65%,100% 65%,100% 100%,0 100%)}
+@keyframes glitch1{0%,93%,100%{transform:none;opacity:0}94%{transform:translateX(-4px);opacity:.6}96%{transform:translateX(4px);opacity:.6}}
+@keyframes glitch2{0%,93%,100%{transform:none;opacity:0}95%{transform:translateX(4px);opacity:.5}97%{transform:translateX(-4px);opacity:.5}}
+.hero-sub{font-size:clamp(.95rem,2.5vw,1.15rem);color:var(--muted);max-width:520px;line-height:1.75;margin-bottom:2.2rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-primary{background:var(--purple);color:#fff;padding:.85rem 1.9rem;border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem;transition:background .2s,transform .2s,box-shadow .2s;box-shadow:0 0 28px rgba(123,92,240,.4)}
+.btn-primary:hover{background:var(--purple2);transform:translateY(-2px)}
+.btn-outline{border:1.5px solid var(--border);color:var(--white);padding:.85rem 1.9rem;border-radius:10px;text-decoration:none;font-weight:600;font-size:.95rem;transition:border-color .2s,background .2s,transform .2s}
+.btn-outline:hover{border-color:var(--purple);background:rgba(123,92,240,.1);transform:translateY(-2px)}
+.stats{position:relative;z-index:1;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:3rem 5vw}
+.stats-inner{display:flex;justify-content:center;gap:clamp(2rem,6vw,6rem);flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,5vw,2.8rem);font-weight:900;background:linear-gradient(135deg,var(--white),var(--purple2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-label{color:var(--muted);font-size:.82rem;margin-top:.3rem}
+section{position:relative;z-index:1;padding:5rem 5vw}
+.section-label{font-size:.7rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--purple2);margin-bottom:.9rem}
+.section-title{font-family:'Orbitron',sans-serif;font-size:clamp(1.6rem,4vw,2.6rem);font-weight:700;line-height:1.2;margin-bottom:1rem}
+.section-sub{color:var(--muted);font-size:1rem;max-width:520px;line-height:1.7;margin-bottom:2.5rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.2rem}
+.service-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.8rem;transition:transform .3s,border-color .3s,box-shadow .3s;position:relative;overflow:hidden}
+.service-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,rgba(123,92,240,.15),transparent 70%);opacity:0;transition:opacity .3s}
+.service-card:hover::before{opacity:1}
+.service-card:hover{transform:translateY(-5px);border-color:var(--purple);box-shadow:0 18px 45px rgba(123,92,240,.2)}
+.service-icon{width:48px;height:48px;background:rgba(123,92,240,.15);border:1px solid var(--border);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.1rem}
+.service-title{font-family:'Orbitron',sans-serif;font-size:.92rem;font-weight:700;margin-bottom:.6rem}
+.service-desc{color:var(--muted);font-size:.86rem;line-height:1.65}
+.why{background:var(--dark)}
+.why-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+@media(max-width:800px){.why-inner{grid-template-columns:1fr}.why-visual{display:none}}
+.why-list{display:flex;flex-direction:column;gap:1.2rem}
+.why-item{display:flex;gap:1rem;align-items:flex-start}
+.why-dot{flex-shrink:0;width:34px;height:34px;background:rgba(123,92,240,.15);border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.85rem}
+.why-item-text h4{font-weight:600;font-size:.92rem;margin-bottom:.25rem}
+.why-item-text p{color:var(--muted);font-size:.83rem;line-height:1.6}
+.why-visual{position:relative;aspect-ratio:1;max-width:380px;justify-self:center}
+.why-card-float{position:absolute;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.4rem}
+.wc1{top:5%;left:0;right:15%;animation:float1 5s ease-in-out infinite}
+.wc2{top:38%;right:0;left:20%;animation:float2 6s ease-in-out infinite}
+.wc3{bottom:5%;left:5%;right:25%;animation:float1 4.5s ease-in-out infinite 1s}
+@keyframes float1{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.wc-num{font-family:'Orbitron',sans-serif;font-size:1.4rem;font-weight:900;color:var(--purple2)}
+.wc-label{color:var(--muted);font-size:.75rem;margin-top:.15rem}
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;margin-top:1rem;position:relative}
+.process-steps::before{content:'';position:absolute;top:27px;left:12%;right:12%;height:1px;background:linear-gradient(to right,transparent,var(--purple),transparent)}
+@media(max-width:600px){.process-steps::before{display:none}}
+.step{text-align:center;padding:0 .5rem}
+.step-num{width:54px;height:54px;background:var(--card);border:1.5px solid var(--purple);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:700;font-size:.95rem;color:var(--purple2);margin:0 auto 1.1rem;position:relative;z-index:1;box-shadow:0 0 18px rgba(123,92,240,.3)}
+.step-title{font-weight:600;font-size:.92rem;margin-bottom:.4rem}
+.step-desc{color:var(--muted);font-size:.8rem;line-height:1.6}
+.pricing{background:var(--dark)}
+.pricing-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem;margin-top:1rem}
+.price-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:2rem;position:relative;transition:transform .3s,box-shadow .3s}
+.price-card.featured{border-color:var(--purple);box-shadow:0 0 45px rgba(123,92,240,.22)}
+.price-card:hover{transform:translateY(-5px)}
+.price-badge{position:absolute;top:-1px;right:1.4rem;background:var(--purple);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.28rem .75rem;border-radius:0 0 8px 8px}
+.price-tier{font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--purple2);margin-bottom:.5rem}
+.price-title{font-family:'Orbitron',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:.45rem}
+.price-note{color:var(--muted);font-size:.83rem;line-height:1.6;margin-bottom:1.3rem}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:.65rem}
+.price-features li{display:flex;align-items:center;gap:.55rem;font-size:.85rem;color:var(--muted)}
+.price-features li::before{content:'✓';color:var(--purple2);font-weight:700;flex-shrink:0}
+.price-cta{display:block;margin-top:1.8rem;text-align:center;border:1.5px solid var(--border);color:var(--white);padding:.75rem;border-radius:10px;font-weight:600;text-decoration:none;transition:all .2s;font-size:.88rem}
+.price-cta:hover,.price-card.featured .price-cta{background:var(--purple);border-color:var(--purple);color:#fff}
+.contact-inner{max-width:680px;margin:0 auto;text-align:center}
+.contact-cards{display:flex;gap:1.1rem;margin-top:2.5rem;flex-wrap:wrap;justify-content:center}
+.contact-card{flex:1;min-width:190px;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:1.7rem;text-decoration:none;color:var(--white);transition:border-color .2s,transform .2s,box-shadow .2s;display:flex;flex-direction:column;align-items:center;gap:.7rem}
+.contact-card:hover{border-color:var(--purple);transform:translateY(-4px);box-shadow:0 14px 36px rgba(123,92,240,.2)}
+.contact-card-icon{font-size:1.9rem}
+.contact-card-title{font-weight:600;font-size:.92rem}
+.contact-card-sub{color:var(--muted);font-size:.8rem}
+footer{border-top:1px solid var(--border);padding:2.2rem 5vw;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;position:relative;z-index:1}
+.footer-logo{font-family:'Orbitron',sans-serif;font-size:1rem;font-weight:900;letter-spacing:.1em;background:linear-gradient(135deg,var(--purple2),#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.footer-copy{color:var(--muted);font-size:.78rem}
+.footer-links{display:flex;gap:1.4rem}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.8rem;transition:color .2s}
+.footer-links a:hover{color:var(--white)}
+@media(max-width:600px){section{padding:3.5rem 5vw}.hero{padding-top:5rem}.stats-inner{gap:1.8rem 2.5rem}}
+</style>
+</head>
+<body>
+<canvas id="particles"></canvas>
+<nav>
+  <div class="nav-logo">Ghost Digital</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services" onclick="closeMenu()">Услуги</a></li>
+    <li><a href="#why" onclick="closeMenu()">Преимущества</a></li>
+    <li><a href="#process" onclick="closeMenu()">Процесс</a></li>
+    <li><a href="#pricing" onclick="closeMenu()">Цены</a></li>
+    <li><a href="https://t.me/StormShadov" target="_blank" class="nav-cta" onclick="closeMenu()">Связаться</a></li>
+  </ul>
+  <button class="burger" id="burger"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-badge">Веб-агентство нового поколения</div>
+  <h1 class="hero-title"><span data-text="Ghost Digital">Ghost Digital</span></h1>
+  <p class="hero-sub">Создаём сайты, которые работают. Разрабатываем с нуля и запускаем в сеть — быстро, красиво, эффективно.</p>
+  <div class="hero-btns">
+    <a href="https://t.me/StormShadov" target="_blank" class="btn-primary">Обсудить проект</a>
+    <a href="#services" class="btn-outline">Наши услуги</a>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Проектов реализовано</div></div>
+    <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Клиентов довольны</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Поддержка</div></div>
+    <div class="stat"><div class="stat-num">3 дня</div><div class="stat-label">Среднее время старта</div></div>
+  </div>
+</div>
+
+<section id="services">
+  <div class="section-label">Услуги</div>
+  <h2 class="section-title">Что мы делаем</h2>
+  <p class="section-sub">От идеи до живого сайта в сети — весь цикл разработки под одной крышей.</p>
+  <div class="services-grid">
+    <div class="service-card"><div class="service-icon">🎨</div><div class="service-title">Дизайн & Вёрстка</div><p class="service-desc">Разрабатываем уникальный дизайн под ваш бренд и верстаем адаптивный сайт, который отлично выглядит на любом устройстве.</p></div>
+    <div class="service-card"><div class="service-icon">⚙️</div><div class="service-title">Разработка сайта</div><p class="service-desc">Пишем чистый, быстрый код. Лендинги, корпоративные сайты, интернет-магазины — любой формат от простого до сложного.</p></div>
+    <div class="service-card"><div class="service-icon">🚀</div><div class="service-title">Публикация в сеть</div><p class="service-desc">Настраиваем хостинг, домен, SSL-сертификат и выпускаем сайт в интернет. Готовый ресурс под ключ.</p></div>
+    <div class="service-card"><div class="service-icon">📱</div><div class="service-title">Мобильная адаптация</div><p class="service-desc">Все наши сайты адаптированы под смартфоны и планшеты. Мобильный трафик растёт — ваш сайт должен быть готов.</p></div>
+    <div class="service-card"><div class="service-icon">🔍</div><div class="service-title">SEO-оптимизация</div><p class="service-desc">Базовая SEO-настройка на старте: метатеги, структура, скорость — всё для продвижения в поисковиках.</p></div>
+    <div class="service-card"><div class="service-icon">🛠️</div><div class="service-title">Поддержка & Доработки</div><p class="service-desc">Остаёмся на связи после запуска. Правки, обновления, технические исправления — просто напишите нам.</p></div>
+  </div>
+</section>
+
+<section id="why" class="why">
+  <div class="why-inner">
+    <div>
+      <div class="section-label">Преимущества</div>
+      <h2 class="section-title">Почему Ghost Digital?</h2>
+      <p class="section-sub">Мы не просто верстаем — мы создаём цифровые продукты, которые помогают вашему бизнесу расти.</p>
+      <div class="why-list">
+        <div class="why-item"><div class="why-dot">👻</div><div class="why-item-text"><h4>Работаем незаметно — результат очевиден</h4><p>Берём на себя всю техническую сторону, вы получаете готовый сайт без головной боли.</p></div></div>
+        <div class="why-item"><div class="why-dot">⚡</div><div class="why-item-text"><h4>Быстрые сроки без потери качества</h4><p>Чёткое планирование и отлаженный процесс позволяют укладываться в сроки всегда.</p></div></div>
+        <div class="why-item"><div class="why-dot">🎯</div><div class="why-item-text"><h4>Индивидуальный подход</h4><p>Каждый проект уникален. Мы изучаем ваш бизнес и создаём сайт под ваши задачи.</p></div></div>
+        <div class="why-item"><div class="why-dot">💬</div><div class="why-item-text"><h4>Прозрачная коммуникация</h4><p>Всегда на связи, показываем прогресс на каждом этапе. Никаких неожиданностей.</p></div></div>
+      </div>
+    </div>
+    <div class="why-visual">
+      <div class="why-card-float wc1"><div class="wc-num">↑ 3×</div><div class="wc-label">Рост конверсии</div></div>
+      <div class="why-card-float wc2"><div class="wc-num">&lt;1s</div><div class="wc-label">Скорость загрузки</div></div>
+      <div class="why-card-float wc3"><div class="wc-num">A+</div><div class="wc-label">Производительность</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="section-label">Как работаем</div>
+  <h2 class="section-title">Процесс сотрудничества</h2>
+  <p class="section-sub">Простой путь от идеи до готового сайта в интернете.</p>
+  <div class="process-steps">
+    <div class="step"><div class="step-num">01</div><div class="step-title">Бриф</div><p class="step-desc">Обсуждаем задачу, цели и пожелания. Вы рассказываете — мы слушаем.</p></div>
+    <div class="step"><div class="step-num">02</div><div class="step-title">Дизайн</div><p class="step-desc">Создаём макет, согласовываем до деталей. Всё под ваш бренд.</p></div>
+    <div class="step"><div class="step-num">03</div><div class="step-title">Разработка</div><p class="step-desc">Верстаем и пишем код. Адаптивность и скорость — наши стандарты.</p></div>
+    <div class="step"><div class="step-num">04</div><div class="step-title">Запуск</div><p class="step-desc">Настраиваем хостинг и домен, публикуем сайт в сеть.</p></div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing">
+  <div class="section-label">Стоимость</div>
+  <h2 class="section-title">Прозрачные цены</h2>
+  <p class="section-sub">Цена определяется индивидуально — исходя из объёма и сложности вашего проекта.</p>
+  <div class="pricing-cards">
+    <div class="price-card">
+      <div class="price-tier">Старт</div><div class="price-title">Лендинг</div>
+      <p class="price-note">Одностраничный сайт для быстрого старта или акции.</p>
+      <ul class="price-features"><li>Уникальный дизайн</li><li>Адаптивная вёрстка</li><li>Публикация в сеть</li><li>Базовое SEO</li><li>Форма обратной связи</li></ul>
+      <a href="https://t.me/StormShadov" target="_blank" class="price-cta">Узнать стоимость</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-badge">Популярное</div>
+      <div class="price-tier">Бизнес</div><div class="price-title">Корпоративный сайт</div>
+      <p class="price-note">Многостраничный сайт с полным функционалом.</p>
+      <ul class="price-features"><li>Дизайн под бренд</li><li>Несколько страниц</li><li>SEO-оптимизация</li><li>Настройка хостинга</li><li>SSL-сертификат</li><li>30 дней поддержки</li></ul>
+      <a href="https://t.me/StormShadov" target="_blank" class="price-cta">Узнать стоимость</a>
+    </div>
+    <div class="price-card">
+      <div class="price-tier">Про</div><div class="price-title">Интернет-магазин</div>
+      <p class="price-note">Полноценный магазин с каталогом и оплатой.</p>
+      <ul class="price-features"><li>Каталог товаров</li><li>Корзина и оплата</li><li>Личный кабинет</li><li>Управление заказами</li><li>Поддержка 60 дней</li></ul>
+      <a href="https://t.me/StormShadov" target="_blank" class="price-cta">Узн
